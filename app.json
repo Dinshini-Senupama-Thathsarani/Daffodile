@@ -1,0 +1,54 @@
+{
+  "expo": {
+    "name": "Daffodile",
+    "slug": "daffodile",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/images/icon.png",
+    "scheme": "daffodile",
+    "userInterfaceStyle": "light",
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "ios": {
+      "bundleIdentifier": "com.dinshini.daffodile",
+      "supportsTablet": false
+    },
+    "android": {
+      "package": "com.dinshini.daffodile",
+      "adaptiveIcon": {
+        "backgroundColor": "#FFF8EE",
+        "foregroundImage": "./assets/images/android-icon-foreground.png",
+        "backgroundImage": "./assets/images/android-icon-background.png",
+        "monochromeImage": "./assets/images/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#FFF8EE",
+          "image": "./assets/images/splash-icon.png",
+          "imageWidth": 120
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Daffodile needs your photos so you can attach memories to journal entries.",
+          "cameraPermission": "Daffodile needs the camera so you can take photos for your journal."
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "color": "#A58ACB"
+        }
+      ],
+      "@react-native-community/datetimepicker"
+    ]
+  }
+}
