@@ -1,0 +1,27 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Each user can only read and write their own profile document.
+    match /users/{uid} {
+      allow read, write: if request.auth != null && request.auth.uid == uid;
+    }
+
+    // Every user-generated record carries a userId field.
+    // Users can only create records for themselves and only touch their own records.
+    match /{collection}/{docId} {
+      allow create: if request.auth != null
+                    && collection in ['journalEntries', 'tasks', 'habits', 'habitLogs', 'goals', 'moodEntries', 'gratitudeEntries']
+                    && request.resource.data.userId == request.auth.uid;
+
+      allow read, delete: if request.auth != null
+                          && collection in ['journalEntries', 'tasks', 'habits', 'habitLogs', 'goals', 'moodEntries', 'gratitudeEntries']
+                          && resource.data.userId == request.auth.uid;
+
+      allow update: if request.auth != null
+                    && collection in ['journalEntries', 'tasks', 'habits', 'habitLogs', 'goals', 'moodEntries', 'gratitudeEntries']
+                    && resource.data.userId == request.auth.uid
+                    && request.resource.data.userId == request.auth.uid;
+    }
+  }
+}
