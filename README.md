@@ -1,138 +1,112 @@
 # Daffodile 🌼
 
 **Your little world of memories.**
-A digital bullet journal and personal life planner for Android and iOS, built with React Native (Expo), TypeScript and Firebase.
 
-> Module: ITS 2127 Advanced Mobile Developer, final examination project.
+Daffodile is a digital bullet journal and personal life planner for Android and iOS. Write journal entries, plan your days, track habits, set goals and keep your memories in one dreamy, minimal app.
 
-## What it does
+Built with React Native (Expo), TypeScript and Firebase as the final project for **ITS 2127 Advanced Mobile Developer**.
 
-| Module | Features |
+## Features
+
+| Module | What you can do |
 |---|---|
-| **Authentication** | Register, login, forgot password (email reset), logout, edit profile and picture, change password, delete account |
-| **Home** | Greeting, date, daily quote, today's tasks (tick them off), habit progress, upcoming events, mood check-in, quick actions |
-| **My journal** | Create / read / update / delete entries, mood, category, date, up to 3 photos (camera or gallery), search, category filter, sort, history grouped by month |
-| **Planner & calendar** | Day, week and month views, tasks and events, priority, due date and time, completed state, optional reminders (local notifications) |
-| **Habit tracker** | Create / edit / delete habits, daily check-ins (and the last 7 days), streaks, weekly and monthly completion |
-| **Goals & bucket list** | Yearly and monthly goals, Personal / Educational / Career areas, deadlines, progress, **27 Things in 2027** list |
-| **Mood & gratitude** | One mood per day with a note, 7-day history, gratitude list, positive memories, daily affirmation |
-| **Profile & settings** | Profile picture and bio, four themes (Lavender, Blush, Sage, Midnight), daily reminder time, account management |
+| **Authentication** | Register, log in, reset your password by email, log out, edit your profile and picture, change password, delete account |
+| **Home** | Daily greeting and quote, today's tasks, habit progress, upcoming events, mood check-in, quick actions |
+| **Journal** | Create, read, update and delete entries with mood, category, date and up to 3 photos. Search, filter, sort, history grouped by month |
+| **Planner** | Day, week and month calendar views, tasks and events, priorities, due dates and times, optional reminders |
+| **Habits** | Daily check-ins, streaks, weekly and monthly completion stats |
+| **Goals** | Yearly and monthly goals, Personal / Educational / Career areas, deadlines, progress, a "27 Things in 2027" list |
+| **Mood & gratitude** | Daily mood with a note, 7-day history, gratitude list, positive memories, daily affirmation |
+| **Profile & settings** | Profile picture and bio, four themes (Lavender, Blush, Sage, Midnight), daily reminder, account management |
 
 ## Tech stack
 
-| Technology | Used for |
+| Technology | Purpose |
 |---|---|
-| React Native + Expo SDK 58 | Cross-platform app and builds |
-| TypeScript | Typed code |
-| Expo Router | File-based navigation: Stack for auth and forms, Bottom Tabs for the 6 main areas |
-| Firebase Authentication | Email/password accounts (session kept with AsyncStorage) |
+| React Native + Expo | Cross-platform app and builds |
+| TypeScript | Type safety |
+| Expo Router | Navigation (bottom tabs and stack screens) |
+| Firebase Authentication | Email and password accounts |
 | Cloud Firestore | Persistent database with security rules |
-| React Context API | Global state (Auth, Theme, Journal, Task, Habit, Goal, Mood contexts) |
-| expo-image-picker, expo-image-manipulator | Camera / gallery photos, resized and compressed |
-| expo-notifications | Daily reminder and task reminders |
-| react-native-svg | The daffodil illustration |
+| React Context API | Global state management |
+| expo-image-picker, expo-image-manipulator | Camera and gallery photos |
+| expo-notifications | Local reminders |
+| react-native-svg | Daffodil illustration |
 
 ## Getting started
 
-### 1. Requirements
-- Node.js 20 or newer
-- The **Expo Go** app on your phone (or an Android emulator)
+### Requirements
+- Node.js 22 or newer
+- The **Expo Go** app on your phone, or an Android emulator
 - A free Firebase account
 
-### 2. Install
+### 1. Install
 ```bash
 npm install
 ```
 
-### 3. Set up Firebase
-1. Go to the [Firebase console](https://console.firebase.google.com) and create a project.
-2. **Add app > Web (`</>`)**. Copy the config values it shows.
-3. **Build > Authentication > Get started > Sign-in method > Email/Password > Enable.**
-4. **Build > Firestore Database > Create database** (start in production mode, choose a nearby region).
-5. In Firestore open the **Rules** tab, paste the contents of [`firestore.rules`](./firestore.rules) and **Publish**.
-6. Copy `.env.example` to `.env` and paste your values:
-   ```
-   EXPO_PUBLIC_FIREBASE_API_KEY=...
-   EXPO_PUBLIC_FIREBASE_AUTH_DOMAIN=...
-   EXPO_PUBLIC_FIREBASE_PROJECT_ID=...
-   EXPO_PUBLIC_FIREBASE_STORAGE_BUCKET=...
-   EXPO_PUBLIC_FIREBASE_MESSAGING_SENDER_ID=...
-   EXPO_PUBLIC_FIREBASE_APP_ID=...
-   ```
-   `.env` is in `.gitignore`, so your keys are not pushed to GitHub.
+### 2. Set up Firebase
+1. Create a project in the [Firebase console](https://console.firebase.google.com).
+2. Add a **Web app** (`</>`) and copy its config values.
+3. Go to **Authentication > Sign-in method** and enable **Email/Password**.
+4. Go to **Firestore Database** and create a database.
+5. Open the **Rules** tab, paste the contents of [`firestore.rules`](./firestore.rules) and publish.
+6. Copy `.env.example` to `.env` and fill in your values:
 
-### 4. Run
+```
+EXPO_PUBLIC_FIREBASE_API_KEY=
+EXPO_PUBLIC_FIREBASE_AUTH_DOMAIN=
+EXPO_PUBLIC_FIREBASE_PROJECT_ID=
+EXPO_PUBLIC_FIREBASE_STORAGE_BUCKET=
+EXPO_PUBLIC_FIREBASE_MESSAGING_SENDER_ID=
+EXPO_PUBLIC_FIREBASE_APP_ID=
+```
+
+### 3. Run
 ```bash
 npx expo start -c
 ```
-Scan the QR code with Expo Go (Android) or the Camera app (iOS). Press `a` for an Android emulator.
+Scan the QR code with Expo Go, or press `a` to open an Android emulator.
 
-### 5. Build the Android APK
+## Build the Android APK
+
 ```bash
-npm install -g eas-cli        # or use: npx eas-cli@latest <command>
+npm install -g eas-cli
 eas login
-eas init                      # links the project to your Expo account
-```
-Add your six `EXPO_PUBLIC_FIREBASE_*` values as environment variables for the **preview** environment (Expo dashboard > your project > Environment variables), because `.env` is not uploaded. Then:
-```bash
+eas init
 eas build --platform android --profile preview
 ```
-When the build finishes, EAS gives you a link to download the `.apk`. Install it on a phone, test it, and share the link (or upload the APK to the repo) with your submission.
 
-> Before building, change `android.package` and `ios.bundleIdentifier` in `app.json` if you want your own id (currently `com.dinshini.daffodile`).
+Add the six `EXPO_PUBLIC_FIREBASE_*` values as environment variables for the **preview** environment in your Expo dashboard first, because `.env` is not uploaded. When the build finishes, EAS gives you a link to download the `.apk`.
 
 ## Project structure
+
 ```
 src/
-├── app/                  Screens (Expo Router: every file is a route)
-│   ├── (auth)/           login, register, forgot-password
-│   ├── (tabs)/           index (Home), journal, planner, habits, goals, profile
-│   ├── journal-form.tsx, journal-view.tsx, task-form.tsx, habit-form.tsx,
-│   │   goal-form.tsx, mood.tsx, edit-profile.tsx
-│   └── _layout.tsx       Providers + auth guard (Stack.Protected)
-├── components/           Reusable UI (ui/ = text, layout, controls, calendar, date fields)
-├── contexts/             Global state: Auth, Theme, Journal, Task, Habit, Goal, Mood
-├── services/             Firebase, generic Firestore CRUD, auth, notifications, settings
-├── hooks/                useUserCollection (live Firestore subscription)
-├── utils/                dates, streak maths, errors, image compression, alerts
-├── constants/            themes, fonts, quotes, moods
-└── types/                TypeScript models
+├── app/            Screens (Expo Router)
+│   ├── (auth)/     Login, register, forgot password
+│   └── (tabs)/     Home, journal, planner, habits, goals, profile
+├── components/     Reusable UI components
+├── contexts/       Global state (auth, theme, journal, tasks, habits, goals, mood)
+├── services/       Firebase, Firestore CRUD, authentication, notifications
+├── hooks/          Custom hooks
+├── utils/          Dates, streaks, image compression, error messages
+├── constants/      Themes, fonts, content
+└── types/          TypeScript models
 ```
 
-## Database (Firestore)
-Collections: `users`, `journalEntries`, `tasks`, `habits`, `habitLogs`, `goals`, `moodEntries`, `gratitudeEntries`.
-Every record has a `userId`. The security rules (`firestore.rules`) only let a signed-in user read, create, update or delete records whose `userId` is their own uid.
-Photos are resized (max 720 px) and compressed, then stored inside the Firestore document as a data URI, so the app works on the free Firebase plan without Cloud Storage.
+## Database
 
-## Assignment checklist
-- [x] React Native Expo cross-platform app
-- [x] Authentication (Firebase Auth)
-- [x] Full CRUD on journal entries, tasks, habits, goals, mood and gratitude entries (Firestore, persistent)
-- [x] Global state management (Context API with loading and error states)
-- [x] Stack + Tab navigation
-- [x] Responsive, themed UI
-- [x] Native device APIs: camera, photo library, notifications
-- [ ] Android APK build (run the EAS command above)
-- [ ] Public GitHub repository with commit history
-- [ ] Viva preparation (see `VIVA_NOTES.md`)
+Cloud Firestore collections: `users`, `journalEntries`, `tasks`, `habits`, `habitLogs`, `goals`, `moodEntries`, `gratitudeEntries`.
 
-## Suggested commit history
-Commit after each step so the history tells the story:
-1. `chore: create Expo project and folder structure`
-2. `feat: add theme, fonts and reusable UI components`
-3. `feat: connect Firebase and add authentication screens`
-4. `feat: add tab navigation and home dashboard`
-5. `feat: journal CRUD with photos, search and filters`
-6. `feat: planner with day, week and month views`
-7. `feat: habit tracker with streaks and statistics`
-8. `feat: goals and 27 things in 2027`
-9. `feat: mood and gratitude journal`
-10. `feat: profile, themes and reminders`
-11. `docs: add README and Firestore rules`
-12. `build: configure EAS and produce Android APK`
+Every record stores the owner's `userId`, and the security rules in `firestore.rules` only allow a signed-in user to read and write their own data. Photos are resized and compressed before being saved with the entry.
 
 ## Troubleshooting
-- **"Firebase is not set up yet" screen**: `.env` is missing or empty. Fill it in and restart with `npx expo start -c`.
+
+- **"Firebase is not set up yet"**: `.env` is missing or empty. Fill it in and restart with `npx expo start -c`.
 - **"Missing or insufficient permissions"**: publish `firestore.rules` in the Firebase console.
-- **`Component auth has not been registered yet`**: add a `metro.config.js` with `config.resolver.unstable_enablePackageExports = false` (a known Firebase + Metro issue on some SDK versions), then restart with `-c`.
-- **Notifications in Expo Go**: Android Expo Go has limited notification support. Test reminders in the installed APK.
+- **Reminders in Expo Go**: notification support is limited in Expo Go on Android. Test reminders in the installed APK.
+
+## Author
+
+Dinshini Senupama Thathsarani
